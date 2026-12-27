@@ -23369,8 +23369,8 @@ window.addEventListener("load", function() {
 								// modName is the last part of the mod's path
 								var modName = mod.split("/").pop();
 								let url = mod;
-								if (url.startsWith("mods/") && !isLocalFile) {
-									url = "https://mods.r74n.com/" + url;
+								if (url.startsWith("mods/") && !standalone) {
+									url = "./" + url;
 								}
 								modManagerList.innerHTML += `<li><a href="${url.replaceAll('"','')}" target="_blank">${modName}</a> <span class="removeModX" onclick='removeMod("${mod.replaceAll('"','\\\"')}")'>X</span></li>`
 							}
