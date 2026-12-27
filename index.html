@@ -80,6 +80,8 @@
 		}
 	</script>
 
+	<script src="./mods/manifest.js"></script>
+
 	<script>
 		failLoadTimeout = setTimeout(function() {
 			let loadingP = document.getElementById("loadingP");
@@ -15667,7 +15669,7 @@ for (var i = 0; i < enabledMods.length; i++) {
 			modName = src;
 		}
 		else if (!standalone && src.startsWith("mods/")) {
-			if (!isLocalFile) src = "https://mods.r74n.com/"+src;
+			src = "./" + src;
 		}
 		queuedMods.push(modName);
 		script.src = src;
@@ -15686,7 +15688,7 @@ for (var i = 0; i < enabledMods.length; i++) {
 						modName = src;
 					}
 					else if (!standalone && src.startsWith("mods/")) {
-						if (!isLocalFile) src = "https://mods.r74n.com/"+src;
+						src = "./" + src;
 					}
 					queuedMods.push(modName);
 					script.src = src;
@@ -15726,18 +15728,7 @@ else if (window.initialData && window.initialData.langCode && window.initialData
 	langCode = window.initialData.langCode;
 }
 else if (!standalone && settings.lang !== null && !settings.lang) {
-	try {
-		// try auto-setting language (detect language)
-		let code = navigator.languages ? navigator.languages[0] : navigator.language;
-		if (code.match(/^en-?/)) { /*do nothing*/ }
-		else if (code === "pt-BR") langCode = "pt_br";
-		else if (code === "zh-CN") langCode = "zh_cn";
-		else if (code === "zh-HK" || code === "zh-TW") langCode = "zh_hant";
-		else if (code) {
-			langCode = code.toLowerCase().split("-")[0];
-		}
-	}
-	catch (e) {}
+	langCode = "tr";
 }
 // langCode = "test";
 if (langCode) {
@@ -21204,9 +21195,7 @@ behaviorRules = {
 				if (standalone) url = "https://mods.r74n.com/" + url;
 			}
 			
-			if (url.startsWith("mods/") && !isLocalFile) {
-				url = "https://mods.r74n.com/" + url;
-			}
+
 			// if the mod is in enabledMods, return
 			for (var i = 0; i < enabledMods.length; i++) {
 				if (enabledMods[i] == url) { return; }
@@ -23270,7 +23259,7 @@ window.addEventListener("load", function() {
 
 });
 	</script>
-	<link rel="stylesheet" href="./style.css?v=2">
+	<link rel="stylesheet" href="./style.css?v=3">
 </head>
 
 <body>
@@ -23912,6 +23901,16 @@ window.addEventListener("load", function() {
 	});
 </script>
 <script src="./gpu/gpu-renderer.js"></script>
+<script src="./mods/mod-manager.js"></script>
+<script>
+	(function() {
+		var selector = document.getElementById("langSelect");
+		if (!selector) return;
+		Array.from(selector.options).forEach(function(option) {
+			if (option.value !== "en" && option.value !== "tr") option.remove();
+		});
+	})();
+</script>
 <footer class="mineboxel-credit"><span>MineBoxel is a fan-made project.</span><span>Original Sandboxels project by <a href="https://github.com/R74nCom/sandboxels" target="_blank" rel="noopener noreferrer">R74n</a>. Not official or affiliated.</span></footer>
 </body>
 
