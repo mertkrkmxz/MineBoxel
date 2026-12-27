@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
 /*
  * MineBoxel stylesheet
  * Original Sandboxels styling adapted from R74nCom/sandboxels.
@@ -35,15 +37,7 @@ html {
 	--theme-opac25: rgba(127, 127, 127, 0.25);
 	--theme-opac10: rgba(127, 127, 127, 0.1);
 }
-/* Load the font PressStart2P-Regular.ttf */
-@font-face {
-	font-family: 'Press Start 2P';
-	src: url('fonts/PressStart2P-Regular.ttf');
-}
-@font-face {
-	font-family: 'VT323';
-	src: url('fonts/VT323-Regular.ttf');
-}
+/* MineBoxel uses the same pixel-font family as the original Sandboxels UI. */
 body {
 	font-family: 'Press Start 2P', 'VT323', Arial;
 	background-color: var(--theme-darkest2);
@@ -1146,7 +1140,7 @@ body {
   box-shadow: 0 12px 38px rgba(0, 0, 0, .28), inset 0 1px rgba(255,255,255,.05);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: 'VT323', monospace;
 }
 .mineboxel-brand {
   display: inline-flex;
@@ -1163,7 +1157,7 @@ body {
   place-items: center;
   border-radius: 10px;
   color: white;
-  font: 900 19px/1 Inter, "Segoe UI", sans-serif;
+  font: 900 19px/1 'Press Start 2P', monospace;
   background: linear-gradient(135deg, var(--mb-accent), #4f46e5 55%, var(--mb-accent-2));
   box-shadow: 0 0 22px rgba(139, 92, 246, .34);
 }
@@ -1173,12 +1167,12 @@ body {
 }
 .mineboxel-brandtext strong {
   color: #f8fafc;
-  font: 800 14px/1 Inter, "Segoe UI", sans-serif;
+  font: 800 14px/1 'Press Start 2P', monospace;
   letter-spacing: .17em;
 }
 .mineboxel-brandtext small {
   color: #94a3b8;
-  font: 600 9px/1 Inter, "Segoe UI", sans-serif;
+  font: 600 9px/1 'Press Start 2P', monospace;
   letter-spacing: .14em;
 }
 .mineboxel-build {
@@ -1188,7 +1182,7 @@ body {
   border-radius: 999px;
   color: #a5f3fc;
   background: rgba(8, 145, 178, .12);
-  font: 700 9px/1 Inter, "Segoe UI", sans-serif;
+  font: 700 9px/1 'Press Start 2P', monospace;
   letter-spacing: .13em;
 }
 .mineboxel-credit {
@@ -1210,7 +1204,7 @@ body {
   box-shadow: 0 8px 28px rgba(0,0,0,.22);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  font: 500 10px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+  font: 500 16px/1.2 'VT323', monospace;
 }
 .mineboxel-credit a {
   color: #c4b5fd;
@@ -1269,4 +1263,63 @@ button, input, select, textarea {
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+
+/* MineBoxel mod browser */
+.mineboxel-mod-section {
+  margin: 18px 0 12px;
+  padding: 12px;
+  border: 2px solid var(--theme);
+  background: var(--theme-darker);
+}
+.mineboxel-mod-section h3 {
+  margin: 4px 0 10px;
+  color: var(--theme);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  line-height: 1.8;
+}
+.mineboxel-mod-note {
+  margin: 8px 0 12px;
+  color: #c5c5c5;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.mineboxel-mod-list {
+  display: grid;
+  gap: 7px;
+}
+.mineboxel-mod-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--mb-border, rgba(148,163,184,.22));
+  background: rgba(0,0,0,.22);
+  font-family: 'VT323', monospace;
+  font-size: 19px;
+}
+.mineboxel-mod-row span { min-width: 0; overflow-wrap: anywhere; }
+.mineboxel-mod-row button {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border: 1px solid var(--theme);
+  color: white;
+  background: var(--theme-darker);
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  cursor: pointer;
+}
+.mineboxel-mod-search {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 10px !important;
+}
+.mineboxel-mod-status {
+  color: #a5f3fc;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
 }
